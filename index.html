@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kairos ご提案 | Snpica様 清掃業ホームページ制作（STUDIO）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-base: #F4F7F6;
+    --bg-panel: #FFFFFF;
+    --deep: #16302E;
+    --deep-2: #1F4441;
+    --teal: #4FA8A0;
+    --amber: #E2A24E;
+    --line: #CFDEDA;
+    --text-main: #1A2A27;
+    --text-sub: #587872;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    font-family: "Zen Kaku Gothic New", "Noto Sans JP", sans-serif;
+    background: var(--bg-base);
+    color: var(--text-main);
+    line-height: 1.85;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .mincho{
+    font-family: "Zen Old Mincho", serif;
+  }
+
+  a{ color: inherit; text-decoration:none; }
+
+  img{ display:none; }
+
+  .container{
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ============ HERO ============ */
+  .hero{
+    position: relative;
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(79,168,160,0.25), transparent 45%),
+      radial-gradient(circle at 85% 75%, rgba(226,162,78,0.18), transparent 50%),
+      linear-gradient(160deg, #123230 0%, #16302E 45%, #1F4441 100%);
+    color: #F4F7F6;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero::before{
+    content:"";
+    position:absolute;
+    top:-30%;
+    right:-20%;
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    background: conic-gradient(from 90deg, rgba(255,255,255,0.06), rgba(79,168,160,0.15), rgba(255,255,255,0.02), rgba(226,162,78,0.12), rgba(255,255,255,0.06));
+    filter: blur(2px);
+    animation: rotateSlow 40s linear infinite;
+  }
+
+  .hero::after{
+    content:"";
+    position:absolute;
+    left:-15%;
+    bottom:-25%;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+    animation: floatSlow 12s ease-in-out infinite;
+  }
+
+  @keyframes rotateSlow{
+    from{ transform: rotate(0deg); }
+    to{ transform: rotate(360deg); }
+  }
+  @keyframes floatSlow{
+    0%, 100%{ transform: translateY(0); }
+    50%{ transform: translateY(30px); }
+  }
+
+  .hero-inner{
+    position: relative;
+    z-index: 2;
+    padding: 140px 24px 100px;
+  }
+
+  .kairos-mark{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    letter-spacing: 0.28em;
+    color: rgba(244,247,246,0.75);
+    border: 1px solid rgba(244,247,246,0.35);
+    padding: 8px 18px;
+    border-radius: 999px;
+    margin-bottom: 44px;
+  }
+  .kairos-mark span.dot{
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--amber);
+    display:inline-block;
+  }
+
+  .hero h1{
+    font-size: clamp(34px, 5.2vw, 68px);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    line-height: 1.5;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 .accent{
+    color: var(--amber);
+    display: inline-block;
+  }
+
+  .hero p.lead{
+    font-size: clamp(15px, 1.7vw, 18px);
+    color: rgba(244,247,246,0.82);
+    max-width: 560px;
+    margin-bottom: 56px;
+    font-weight: 300;
+  }
+
+  .hero-tags{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .hero-tags span{
+    font-size: 12.5px;
+    letter-spacing: 0.05em;
+    background: rgba(244,247,246,0.08);
+    border: 1px solid rgba(244,247,246,0.22);
+    padding: 8px 16px;
+    border-radius: 6px;
+    color: rgba(244,247,246,0.85);
+  }
+
+  .scroll-cue{
+    position: absolute;
+    bottom: 36px;
+    left: 24px;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: rgba(244,247,246,0.55);
+    writing-mode: vertical-rl;
+  }
+  .scroll-cue::after{
+    content:"";
+    display:block;
+    width:1px;
+    height:60px;
+    background: rgba(244,247,246,0.4);
+    margin-top: 12px;
+  }
+
+  /* ============ SECTION COMMON ============ */
+  section{
+    position: relative;
+    padding: 120px 0;
+  }
+
+  .eyebrow{
+    display: inline-block;
+    font-size: 12.5px;
+    letter-spacing: 0.32em;
+    color: var(--teal);
+    font-weight: 700;
+    margin-bottom: 18px;
+  }
+
+  .sec-title{
+    font-size: clamp(26px, 3.4vw, 40px);
+    font-weight: 700;
+    line-height: 1.6;
+    color: var(--deep);
+    margin-bottom: 20px;
+  }
+
+  .sec-sub{
+    color: var(--text-sub);
+    font-size: 15.5px;
+    max-width: 640px;
+    margin-bottom: 60px;
+  }
+
+  /* ============ UNDERSTANDING ============ */
+  .understand{
+    background: var(--bg-panel);
+  }
+
+  .understand-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .understand-visual{
+    position: relative;
+    height: 420px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #EAF3F1, #F7FBFA);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+
+  .ripple{
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(79,168,160,0.4);
+  }
+  .ripple.r1{ width: 120px; height: 120px; top: 40px; left: 40px; }
+  .ripple.r2{ width: 220px; height: 220px; top: 10px; left: 10px; border-color: rgba(79,168,160,0.25);}
+  .ripple.r3{ width: 320px; height: 320px; top: -40px; left: -40px; border-color: rgba(79,168,160,0.15);}
+
+  .streak{
+    position: absolute;
+    bottom: 60px;
+    right: -40px;
+    width: 340px;
+    height: 60px;
+    background: linear-gradient(90deg, transparent, rgba(226,162,78,0.5), transparent);
+    filter: blur(6px);
+    transform: rotate(-8deg);
+  }
+
+  .understand-visual .caption{
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    font-family: "Zen Old Mincho", serif;
+    font-size: 22px;
+    color: var(--deep-2);
+  }
+  .understand-visual .caption small{
+    display: block;
+    font-family: "Zen Kaku Gothic New", sans-serif;
+    font-size: 12px;
+    color: var(--text-sub);
+    letter-spacing: 0.1em;
+    margin-top: 6px;
+  }
+
+  .understand-points p.lead-text{
+    font-size: 17px;
+    color: var(--deep);
+    margin-bottom: 28px;
+    font-weight: 500;
+  }
+
+  .understand-list{
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .understand-list li{
+    display: flex;
+    gap: 16px;
+    font-size: 14.5px;
+    color: var(--text-sub);
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .understand-list li:last-child{ border-bottom: none; }
+  .understand-list li .num{
+    font-family: "Zen Old Mincho", serif;
+    color: var(--teal);
+    font-size: 20px;
+    flex-shrink: 0;
+    width: 30px;
+  }
+  .understand-list li strong{
+    color: var(--deep);
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 700;
+  }
+
+  /* ============ VALUE ============ */
+  .value{
+    background:
+      linear-gradient(180deg, #F4F7F6 0%, #ECF3F1 100%);
+  }
+
+  .value-grid{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .value-card{
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 36px 26px;
+    position: relative;
+    transition: transform .35s ease, box-shadow .35s ease;
+  }
+  .value-card:hover{
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(22,48,46,0.1);
+  }
+
+  .value-card .idx{
+    font-family: "Zen Old Mincho", serif;
+    font-size: 34px;
+    color: rgba(79,168,160,0.35);
+    margin-bottom: 18px;
+  }
+
+  .value-card h3{
+    font-size: 17px;
+    color: var(--deep);
+    margin-bottom: 12px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .value-card p{
+    font-size: 13.5px;
+    color: var(--text-sub);
+  }
+
+  .value-card .accent-bar{
+    position: absolute;
+    left: 0; top: 0;
+    width: 100%; height: 4px;
+    background: linear-gradient(90deg, var(--teal), var(--amber));
+    border-radius: 16px 16px 0 0;
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .value-card:hover .accent-bar{ opacity: 1; }
+
+  /* ============ FLOW ============ */
+  .flow{
+    background: var(--deep);
+    color: #F4F7F6;
+    position: relative;
+  }
+  .flow::before{
+    content:"";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 60px;
+    background: var(--bg-base);
+    clip-path: polygon(0 0, 100% 0, 100% 0, 0 100%);
+  }
+
+  .flow .eyebrow{ color: var(--amber); }
+  .flow .sec-title{ color: #F4F7F6; }
+  .flow .sec-sub{ color: rgba(244,247,246,0.65); }
+
+  .timeline{
+    position: relative;
+    padding-left: 30px;
+  }
+  .timeline::before{
+    content:"";
+    position: absolute;
+    left: 9px;
+    top: 6px;
+    bottom: 6px;
+    width: 1px;
+    background: rgba(244,247,246,0.25);
+  }
+
+  .step{
+    position: relative;
+    padding-bottom: 48px;
+  }
+  .step:last-child{ padding-bottom: 0; }
+
+  .step::before{
+    content:"";
+    position: absolute;
+    left: -30px;
+    top: 4px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--deep);
+    border: 2px solid var(--amber);
+  }
+
+  .step .step-head{
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .step .step-head .step-no{
+    font-family: "Zen Old Mincho", serif;
+    font-size: 22px;
+    color: var(--amber);
+  }
+  .step .step-head h3{
+    font-size: 18px;
+    font-weight: 700;
+    font-family: "Zen Old Mincho", serif;
+  }
+  .step .step-head .step-time{
+    font-size: 12px;
+    color: rgba(244,247,246,0.55);
+    letter-spacing: 0.05em;
+    margin-left: auto;
+  }
+  .step p{
+    font-size: 14px;
+    color: rgba(244,247,246,0.7);
+    max-width: 560px;
+  }
+
+  /* ============ CLOSING ============ */
+  .closing{
+    background: linear-gradient(160deg, #F4F7F6, #E7F1EF);
+    text-align: center;
+    padding: 140px 24px 130px;
+  }
+
+  .closing .badge{
+    display:inline-block;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    color: var(--teal);
+    margin-bottom: 24px;
+    font-weight: 700;
+  }
+
+  .closing h2{
+    font-size: clamp(28px, 4vw, 44px);
+    color: var(--deep);
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+
+  .closing p{
+    color: var(--text-sub);
+    max-width: 560px;
+    margin: 0 auto 44px;
+    font-size: 15px;
+  }
+
+  .cta-btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--deep);
+    color: #F4F7F6;
+    padding: 20px 44px;
+    border-radius: 999px;
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    transition: background .3s, transform .3s;
+    box-shadow: 0 16px 30px rgba(22,48,46,0.25);
+  }
+  .cta-btn:hover{
+    background: var(--deep-2);
+    transform: translateY(-3px);
+  }
+
+  .cta-btn::after{
+    content: "→";
+    font-size: 18px;
+    color: var(--amber);
+  }
+
+  footer{
+    text-align: center;
+    padding: 40px 24px;
+    font-size: 12px;
+    color: var(--text-sub);
+    background: var(--bg-panel);
+    border-top: 1px solid var(--line);
+    letter-spacing: 0.1em;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 880px){
+    .understand-grid{
+      grid-template-columns: 1fr;
+    }
+    .understand-visual{ height: 320px; }
+    .value-grid{
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 560px){
+    .hero-inner{ padding: 120px 20px 90px; }
+    section{ padding: 90px 0; }
+    .value-grid{ grid-template-columns: 1fr; }
+    .step .step-head .step-time{ margin-left: 0; }
+    .scroll-cue{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-inner container">
+    <div class="kairos-mark"><span class="dot"></span>KAIROS PROPOSAL — for Snpica</div>
+    <h1>磨けば、光る。<br>積み重ねれば、<span class="accent">続く。</span></h1>
+    <p class="lead">
+      清掃業という「信頼を積み重ねる仕事」に、<br>
+      ふさわしいホームページを。STUDIOでの制作を、<br>
+      継続的なパートナーシップとしてご提案いたします。
+    </p>
+    <div class="hero-tags">
+      <span>STUDIO制作</span>
+      <span>清掃業 / サービス業HP</span>
+      <span>継続依頼を見据えたご提案</span>
+    </div>
+  </div>
+  <div class="scroll-cue">SCROLL</div>
+</section>
+
+<section class="understand">
+  <div class="container">
+    <span class="eyebrow">01 / UNDERSTANDING</span>
+    <h2 class="sec-title">今回のご依頼、こう受け止めています。</h2>
+    <p class="sec-sub">
+      「まずは1案件、その先の継続も見据えて」というお言葉に、
+      短期的な制作代行ではなく、長く伴走できるパートナーを探していらっしゃることを感じました。
+    </p>
+
+    <div class="understand-grid">
+      <div class="understand-visual">
+        <div class="ripple r1"></div>
+        <div class="ripple r2"></div>
+        <div class="ripple r3"></div>
+        <div class="streak"></div>
+        <div class="caption">整える、それが信頼になる。
+          <small>CLEANING × TRUST × STUDIO</small>
+        </div>
+      </div>
+
+      <div class="understand-points">
+        <p class="lead-text">
+          清掃業のホームページに必要なのは、派手さではなく「清潔感」と「安心感」の一貫した積み重ねだと考えています。
+        </p>
+        <ul class="understand-list">
+          <li>
+            <span class="num">01</span>
+            <div>
+              <strong>第一印象が信頼を決める業種</strong>
+              現場を見ずに依頼を決めるお客様にとって、HPの清潔感・丁寧さがそのまま「仕事の丁寧さ」の証明になります。
+            </div>
+          </li>
+          <li>
+            <span class="num">02</span>
+            <div>
+              <strong>STUDIOだからこそのスピードと更新性</strong>
+              コード不要で更新できる特性を活かし、公開後もSnpica様ご自身で軽微な修正ができる設計を意識します。
+            </div>
+          </li>
+          <li>
+            <span class="num">03</span>
+            <div>
+              <strong>「まず1案件」の先にある継続性</strong>
+              今回の1案件を、次の依頼につながる土台として捉え、拡張しやすい構造・デザインルールで制作します。
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="value">
+  <div class="container">
+    <span class="eyebrow">02 / VALUE</span>
+    <h2 class="sec-title">Kairosがご提供できること</h2>
+    <p class="sec-sub">
+      デザインだけでなく、STUDIOという特性を理解した実装力とコミュニケーションで、
+      「安心して任せられる」制作パートナーを目指します。
+    </p>
+
+    <div class="value-grid">
+      <div class="value-card">
+        <div class="accent-bar"></div>
+        <div class="idx">01</div>
+        <h3>STUDIO実装への理解</h3>
+        <p>ノーコードの制約を熟知した上で、レスポンシブ・CMS設計・SEO基礎まで妥協なく組み上げます。</p>
+      </div>
+      <div class="value-card">
+        <div class="accent-bar"></div>
+        <div class="idx">02</div>
+        <h3>清潔感を伝えるデザイン</h3>
+        <p>清掃業に相応しい配色・余白設計で、「丁寧な仕事」を訪問者が直感的に感じられる画面を作ります。</p>
+      </div>
+      <div class="value-card">
+        <div class="accent-bar"></div>
+        <div class="idx">03</div>
+        <h3>丁寧で早いコミュニケーション</h3>
+        <p>認識のズレを防ぐこまめな共有と、ご予算・納期に沿ったスピード感ある進行を大切にします。</p>
+      </div>
+      <div class="value-card">
+        <div class="accent-bar"></div>
+        <div class="idx">04</div>
+        <h3>継続を見据えた拡張性</h3>
+        <p>今回限りで終わらせず、追加ページやサービス紹介の拡張がしやすいデザインルールを設計段階から用意します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="flow">
+  <div class="container">
+    <span class="eyebrow">03 / FLOW</span>
+    <h2 class="sec-title">進め方とスケジュールの目安</h2>
+    <p class="sec-sub">ご予算・納期に応じて柔軟に調整いたします。まずは概要を掴んでいただくための一例です。</p>
+
+    <div class="timeline">
+      <div class="step">
+        <div class="step-head">
+          <span class="step-no">01</span>
+          <h3>ヒアリング</h3>
+          <span class="step-time">1〜2日</span>
+        </div>
+        <p>清掃サービスの強み、想定するお客様像、既存の資料やご希望のテイストを伺います。</p>
+      </div>
+      <div class="step">
+        <div class="step-head">
+          <span class="step-no">02</span>
+          <h3>構成・デザイン設計</h3>
+          <span class="step-time">3〜4日</span>
+        </div>
+        <p>サイト構成案とトップページのデザイン案をご提示。方向性をすり合わせます。</p>
+      </div>
+      <div class="step">
+        <div class="step-head">
+          <span class="step-no">03</span>
+          <h3>STUDIOでの実装</h3>
+          <span class="step-time">4〜6日</span>
+        </div>
+        <p>デザイン確定後、全ページをSTUDIO上で構築。レスポンシブ対応まで含めて仕上げます。</p>
+      </div>
+      <div class="step">
+        <div class="step-head">
+          <span class="step-no">04</span>
+          <h3>レビュー・修正</h3>
+          <span class="step-time">2〜3日</span>
+        </div>
+        <p>実機・実サイズでのご確認をいただき、修正を反映して仕上げに入ります。</p>
+      </div>
+      <div class="step">
+        <div class="step-head">
+          <span class="step-no">05</span>
+          <h3>公開・アフターフォロー</h3>
+          <span class="step-time">継続</span>
+        </div>
+        <p>公開後の簡単な操作説明や、次のご依頼に向けたご相談も承ります。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <span class="badge">NEXT ACTION</span>
+  <h2>まずは、お話からでも。<br>ご一緒できる一歩を探しています。</h2>
+  <p>
+    ご予算感・納期・現状の素材の有無など、まずは気軽にご相談ください。
+    Snpica様にとって「頼んでよかった」と思っていただける制作を、STUDIOで形にします。
+  </p>
+  <a href="#" class="cta-btn">Kairosに相談する</a>
+</section>
+
+<footer>
+  KAIROS — Web制作・システム開発チーム ／ 本提案書は Snpica 様向けにお作りしたものです。
+</footer>
+
+</body>
+</html>
